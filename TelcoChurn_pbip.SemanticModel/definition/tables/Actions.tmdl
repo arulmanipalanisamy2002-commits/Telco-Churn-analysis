@@ -1,0 +1,43 @@
+table Actions
+	lineageTag: 0568c48d-b74f-4f54-b0b6-3102bef6f67a
+
+	column 'Business Problem'
+		dataType: string
+		lineageTag: 2fbc7ad7-4c63-4dc1-94e1-f7f63d37cb8e
+		summarizeBy: none
+		sourceColumn: Business Problem
+
+	column 'KPI Evidence'
+		dataType: string
+		lineageTag: b04a79ff-265b-4f41-acd5-57e8d4df4860
+		summarizeBy: none
+		sourceColumn: KPI Evidence
+
+	column 'Potential Cause'
+		dataType: string
+		lineageTag: b323ed23-e4d0-4ece-aca3-0f0ebfb7bbb4
+		summarizeBy: none
+		sourceColumn: Potential Cause
+
+	column 'Recommended Solution'
+		dataType: string
+		lineageTag: 20fb922a-a19c-430b-81fb-fdf090999bae
+		summarizeBy: none
+		sourceColumn: Recommended Solution
+
+	column 'Success KPI'
+		dataType: string
+		lineageTag: a3bd9e9c-e3cf-43ac-a12a-8ccf9deac20f
+		summarizeBy: none
+		sourceColumn: Success KPI
+
+	column 'Future Prevention'
+		dataType: string
+		lineageTag: 341a1f77-8a2a-403b-a8b0-e95ba81d6caf
+		summarizeBy: none
+		sourceColumn: Future Prevention
+
+	partition Actions = m
+		mode: import
+		source = #table(type table [#"Business Problem"=text, #"KPI Evidence"=text, #"Potential Cause"=text, #"Recommended Solution"=text, #"Success KPI"=text, #"Future Prevention"=text], {{"Month-to-month churn", "42.71% vs 2.83% (two year)", "No long commitment", "Discount for 1 or 2 year plan", "Month-to-month churn %", "Monthly renewal-risk list"}, {"New customer churn", "47.44% in first 12 months", "Possibly weak onboarding", "90-day onboarding follow-up", "0-12 month churn %", "Check in at day 30, 60, 90"}, {"Fiber optic churn", "41.89% vs 18.96% (DSL)", "Price or service quality (to verify)", "Survey and service quality check", "Fiber churn %", "Track complaints monthly"}, {"Electronic check churn", "45.29% vs 15.24% (credit card)", "Manual payment friction (to verify)", "Auto-pay incentive", "E-check churn %", "Offer auto-pay at signup"}, {"No tech support", "41.64% vs 15.17% with support", "Unresolved issues (to verify)", "Free tech support trial", "Churn % without support", "Follow up open issues"}})
+

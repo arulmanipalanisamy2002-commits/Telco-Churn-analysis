@@ -1,0 +1,5 @@
+expression DataFile = "C:\\TelcoChurn\\telco.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b2e6d566-a801-4fe5-b5f8-d88f70ff5971
+
+	annotation PBI_ResultType = Text
+

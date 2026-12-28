@@ -1,0 +1,31 @@
+table Tests
+	lineageTag: 4b3963bc-4998-4d56-b89c-6d747d5a8578
+
+	column Test
+		dataType: string
+		lineageTag: ce642f54-6cd3-4a9f-a1cf-3b4195eaa611
+		summarizeBy: none
+		sourceColumn: Test
+
+	column Result
+		dataType: string
+		lineageTag: f722e2d0-5698-4890-99d9-eb9bfb77d339
+		summarizeBy: none
+		sourceColumn: Result
+
+	column p-value
+		dataType: string
+		lineageTag: 8541b8e7-d059-423a-b7b7-a9e55fa54ad5
+		summarizeBy: none
+		sourceColumn: p-value
+
+	column Finding
+		dataType: string
+		lineageTag: 5899ec0b-7f24-492f-89c2-9b68a434e7a2
+		summarizeBy: none
+		sourceColumn: Finding
+
+	partition Tests = m
+		mode: import
+		source = #table(type table [#"Test"=text, #"Result"=text, #"p-value"=text, #"Finding"=text], {{"Chi-square: Contract vs Churn", "1184.6", "< 0.001", "Associated (Cramer V 0.41)"}, {"Chi-square: Internet Service vs Churn", "732.3", "< 0.001", "Associated (Cramer V 0.32)"}, {"Chi-square: Payment Method vs Churn", "648.1", "< 0.001", "Associated (Cramer V 0.30)"}, {"Mann-Whitney U: Monthly Charges", "6003126", "< 0.001", "Churned customers pay more"}, {"Correlation: Tenure vs Churn", "r = -0.352", "< 0.001", "Longer tenure, less churn"}, {"Correlation: Charges vs Churn", "r = 0.193", "< 0.001", "Weak positive"}, {"Correlation: Tenure vs Charges", "r = 0.248", "< 0.001", "Weak positive"}})
+

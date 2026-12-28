@@ -1,0 +1,110 @@
+table Telco
+	lineageTag: 0e87ffb0-0289-4137-804a-dbc773dd0096
+
+	measure 'Total Customers' = DISTINCTCOUNT(Telco[customerID])
+		formatString: #,0
+		lineageTag: b2887a98-e683-47c9-933c-4d070f09ca44
+
+	measure 'Churned Customers' = CALCULATE([Total Customers], Telco[Churn]="Yes")
+		formatString: #,0
+		lineageTag: a508ad09-5845-4c92-9037-2f1f3f96c807
+
+	measure 'Retained Customers' = CALCULATE([Total Customers], Telco[Churn]="No")
+		formatString: #,0
+		lineageTag: 9831cdcc-c940-4b17-b7ca-936bc03aedc8
+
+	measure 'Churn Rate %' = DIVIDE([Churned Customers],[Total Customers],0)
+		formatString: 0.00%
+		lineageTag: 57d4c30b-b5a6-4ed5-be96-122fc8834a90
+
+	measure 'Retention Rate %' = DIVIDE([Retained Customers],[Total Customers],0)
+		formatString: 0.00%
+		lineageTag: a63ee2bc-38bd-400c-a4a8-8f8c7c4a6f31
+
+	measure 'Avg Monthly Charges' = AVERAGE(Telco[MonthlyCharges])
+		formatString: #,0.00
+		lineageTag: 593c61a1-998b-431e-a9b6-54a15874e075
+
+	measure 'Median Monthly Charges' = MEDIAN(Telco[MonthlyCharges])
+		formatString: #,0.00
+		lineageTag: 7536db7a-61ac-443f-889d-fa69b9cf7eb1
+
+	measure 'Std Dev Monthly Charges' = STDEV.P(Telco[MonthlyCharges])
+		formatString: #,0.00
+		lineageTag: 0bb72563-cacb-40a1-bb2c-5cc3fa6dffb5
+
+	measure 'Avg Tenure' = AVERAGE(Telco[tenure])
+		formatString: #,0.00
+		lineageTag: 8c7107fd-56f3-4f95-b6fb-162ba1fa4abd
+
+	measure 'Churned Avg Charges' = CALCULATE([Avg Monthly Charges], Telco[Churn]="Yes")
+		formatString: #,0.00
+		lineageTag: 65e78831-eab7-4df1-ac8a-06150117fe40
+
+	measure 'Monthly Revenue Exposure' = CALCULATE(SUM(Telco[MonthlyCharges]), Telco[Churn]="Yes")
+		formatString: #,0.00
+		lineageTag: 59cd5af1-0d55-4218-b592-0a890ac1c3bb
+
+	column customerID
+		dataType: string
+		lineageTag: 678628a2-8518-4cda-9b80-40c62e8b9b21
+		summarizeBy: none
+		sourceColumn: customerID
+
+	column tenure
+		dataType: int64
+		lineageTag: 4efb02ab-5f07-4560-a246-e1be7619955e
+		summarizeBy: none
+		sourceColumn: tenure
+
+	column Contract
+		dataType: string
+		lineageTag: 17bf3e2f-9ffc-4205-b7fb-f8a18b4d066e
+		summarizeBy: none
+		sourceColumn: Contract
+
+	column InternetService
+		dataType: string
+		lineageTag: 3bd829ba-3a67-4add-bcb9-99b44b30a22b
+		summarizeBy: none
+		sourceColumn: InternetService
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: 551353e7-b952-4c8f-9d1b-895e9f98d987
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+	column TechSupport
+		dataType: string
+		lineageTag: 60f1fa75-fdf8-46d8-a927-d198c61ebb33
+		summarizeBy: none
+		sourceColumn: TechSupport
+
+	column OnlineSecurity
+		dataType: string
+		lineageTag: 7b928325-a9b3-4647-8ae4-36e52176e9cf
+		summarizeBy: none
+		sourceColumn: OnlineSecurity
+
+	column MonthlyCharges
+		dataType: double
+		lineageTag: a8ef2d53-7040-449c-870a-eb577d4189bd
+		summarizeBy: none
+		sourceColumn: MonthlyCharges
+
+	column Churn
+		dataType: string
+		lineageTag: c4525d50-7424-4a72-9577-f479f701e05e
+		summarizeBy: none
+		sourceColumn: Churn
+
+	column TenureGroup = SWITCH(TRUE(), Telco[tenure]<=12, "0-12", Telco[tenure]<=24, "13-24", Telco[tenure]<=48, "25-48", "49-72")
+		dataType: string
+		lineageTag: f42ad3e3-d118-443f-8a90-c221a76989ac
+		summarizeBy: none
+
+	partition Telco = m
+		mode: import
+		source = let Src = Csv.Document(File.Contents(DataFile), [Delimiter=",", Encoding=65001]), H = Table.PromoteHeaders(Src), S = Table.SelectColumns(H, {"customerID", "tenure", "Contract", "InternetService", "PaymentMethod", "TechSupport", "OnlineSecurity", "MonthlyCharges", "Churn"}), T = Table.TransformColumnTypes(S, {{"customerID", type text}, {"tenure", Int64.Type}, {"Contract", type text}, {"InternetService", type text}, {"PaymentMethod", type text}, {"TechSupport", type text}, {"OnlineSecurity", type text}, {"MonthlyCharges", type number}, {"Churn", type text}}, "en-US") in T
+
